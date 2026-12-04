@@ -91,5 +91,7 @@ its provenance is the attestation and `SHA256SUMS`, as for every other asset.
 
 On Windows the connections and budgets files are not tested for who may read or write
 them, as libpq does not test its password file there. The default location,
-`%APPDATA%\pg_licht`, is readable by its user alone; a file kept elsewhere is yours to
-protect.
+`%APPDATA%\pg_licht`, is closed to the other users of the machine and open to its
+administrators, and it roams: where a domain keeps roaming profiles, a connections file
+there is copied to the profile server, passwords included. A file kept elsewhere is yours
+to protect.

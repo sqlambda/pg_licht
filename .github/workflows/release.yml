@@ -241,7 +241,11 @@ jobs:
 
       # The executable, the licence and a page of what differs on Windows. No
       # manual page: it is mdoc, which nothing there reads, and the README
-      # points at the same manual online.
+      # points at the same manual online. The executable holds six libraries
+      # besides pg_licht, and each one's licence asks that its notice go with
+      # a binary copy: vcpkg installs it as share/<port>/copyright. Every
+      # library of the static triplet is taken, so that one libpq comes to
+      # need later is carried too, and the six known today must be there.
       - name: Package (zip)
         if: matrix.extension == 'zip'
         shell: pwsh
@@ -250,8 +254,18 @@ jobs:
           Copy-Item cpp/build/Release/pg_licht_mcp.exe stage/
           Copy-Item LICENSE stage/LICENSE.txt
           Copy-Item cpp/windows/README.txt stage/
+          New-Item -ItemType Directory -Force stage/licenses | Out-Null
+          $share = "cpp/build/vcpkg_installed/x64-windows-static/share"
+          Get-ChildItem $share -Directory | ForEach-Object {
+            $notice = Join-Path $_.FullName "copyright"
+            if (Test-Path $notice) { Copy-Item $notice "stage/licenses/$($_.Name).txt" }
+          }
+          foreach ($port in 'libpq', 'libpqxx', 'openssl', 'zlib', 'lz4', 'nlohmann-json') {
+            if (-not (Test-Path "stage/licenses/$port.txt")) { throw "no licence text for $port" }
+            if ((Get-Item "stage/licenses/$port.txt").Length -eq 0) { throw "the licence text for $port is empty" }
+          }
           Compress-Archive -Path stage/* -DestinationPath "${{ matrix.artifact }}.zip"
-          Get-ChildItem stage
+          Get-ChildItem stage -Recurse
 
       - name: Package (tar.gz)
         if: matrix.extension == 'tar.gz'

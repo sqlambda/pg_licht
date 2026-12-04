@@ -1,5 +1,51 @@
 # Changelog
 
+## 4.9.0 (2026-12-03)
+
+A Windows executable. The release carries `pg_licht_mcp-windows-x86_64.zip`
+beside the Linux and macOS packages: one program that needs nothing beside
+it, built with MSVC and tested in CI against PostgreSQL 14 to 19. Nothing
+changes on the other systems: no tool, argument or answer is different.
+
+### Added
+
+- **`pg_licht_mcp.exe` for Windows x86_64.** libpq, OpenSSL and libpqxx are
+  linked in statically, from vcpkg at a pinned commit, and so is the C
+  runtime: the program needs no PostgreSQL installation, no runtime and no
+  DLL beside it. The archive holds the program, the licence, a `README.txt`
+  and the notices of the libraries linked in; it is in `SHA256SUMS` and
+  attested like every other asset.
+  It is not signed, so Windows may ask before running it. INSTALL.md has the
+  steps.
+- **Where Windows differs.** The default files are
+  `%APPDATA%\pg_licht\connections.ini` and `%APPDATA%\pg_licht\budgets.ini`,
+  beside the `%APPDATA%\postgresql\` where libpq keeps `pgpass.conf`; `HOME`
+  is not read there. The permissions of the two files are not tested, as
+  libpq does not test its password file on Windows; `%APPDATA%` is closed to
+  the machine's other users, open to its administrators, and roams with the
+  profile. The path is read in the ANSI code page, so a profile directory
+  named outside it is not found. There is no `SIGHUP`: a
+  changed file is still read at the next request, known by its modification
+  time and size. Standard input and output are binary, so an answer ends in
+  a line feed with no carriage return. The manual has a Windows section.
+
+### Build
+
+- The release builds the Windows executable with `/WX` and refuses it unless
+  it names its version, imports no library Windows lacks, declares ASLR with
+  high entropy, DEP and Control Flow Guard in its header, and answers a
+  request without a carriage return.
+- CI compiles the test suite with MSVC (`windows-build`) and runs it against
+  PostgreSQL 14 to 19 (`windows-pg14` to `windows-pg19`), from EnterpriseDB's
+  Windows binaries, each archive pinned by SHA-256. Those carry contrib and
+  nothing else, so the tests behind hypopg and the preloaded extensions skip
+  there, as do the ones that need the replication and pooler rig. The pooler
+  tools are compiled on Windows and not yet run there. An archive with no
+  checksum is refused, and so is a command-line step that matched no test.
+- `cpp/vcpkg.json` names the libraries and pins the vcpkg commit. BUILD.md
+  has the Windows build; MinGW also builds the server, but is not what ships
+  and is not in CI.
+
 ## 4.8.0 (2026-11-21)
 
 PostgreSQL 19. Released on 2026-11-19, it renamed a column `subscriptionStats`

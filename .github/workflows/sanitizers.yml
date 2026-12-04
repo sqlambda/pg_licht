@@ -464,7 +464,7 @@ jobs:
       # Linux build runs here are bash and check nothing that varies by system.
       - name: The command line
         working-directory: cpp/build
-        run: ctest -C Release -R "cli_" --output-on-failure
+        run: ctest -C Release -R "cli_" --output-on-failure --no-tests=error
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -524,7 +524,13 @@ jobs:
             "https://get.enterprisedb.com/postgresql/postgresql-$EDB-windows-x64-binaries.zip"
           got=$(sha256sum pg.zip | cut -d' ' -f1)
           echo "sha256 of postgresql-$EDB-windows-x64-binaries.zip: $got"
-          if [ -n "$WANT" ] && [ "$got" != "$WANT" ]; then
+          # An archive with no checksum beside it is refused, not taken on
+          # trust: a new minor is added to the matrix with the one printed above.
+          if [ -z "$WANT" ]; then
+            echo "no checksum is pinned for postgresql-$EDB" >&2
+            exit 1
+          fi
+          if [ "$got" != "$WANT" ]; then
             echo "expected $WANT" >&2
             exit 1
           fi

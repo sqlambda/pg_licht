@@ -91,7 +91,8 @@ find it, export `MANPATH="$HOME/.local/share/man:$MANPATH"`.
 
 ### Windows (`.zip`)
 
-The archive holds `pg_licht_mcp.exe`, the licence and a `README.txt`. The program needs
+The archive holds `pg_licht_mcp.exe`, the licence, a `README.txt` and, under `licenses`,
+the notices of the libraries linked into the program. The program needs
 nothing beside it: no PostgreSQL installation, no runtime, no other library. Unpack it
 wherever you keep programs and give your MCP client the full path:
 
@@ -104,13 +105,18 @@ It is not signed, so Windows may ask before running a file it has not seen; the 
 and the attestation under [Verify the installation](#verify-the-installation) are how to
 know it is the one built here.
 
-Three things differ from the other platforms:
+Four things differ from the other platforms:
 
 - The default files are `%APPDATA%\pg_licht\connections.ini` and
   `%APPDATA%\pg_licht\budgets.ini`, beside the `%APPDATA%\postgresql\` where libpq keeps
   `pgpass.conf`.
 - The permissions of those files are not tested, as libpq does not test its password file
-  on Windows. Keep them in `%APPDATA%`, which only your own account can read.
+  on Windows. Keep them in `%APPDATA%`, which the other users of the machine cannot read;
+  its administrators can. It is the roaming part of your profile, so where a domain keeps
+  roaming profiles the files are copied to its profile server with the rest.
+- The path is read in the system's ANSI code page. A profile directory whose name has a
+  character outside it is not found: keep the files in a directory the code page can
+  spell and name it with `--config` or `PG_LICHT_CONFIG`.
 - There is no `SIGHUP`. A changed file is read at the next request.
 
 The archive carries no manual page; the same manual is

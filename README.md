@@ -519,7 +519,7 @@ function body, a very large plan: with a cap set, that is refused with a hint po
 | | |
 |---|---|
 | `man pg_licht_mcp` | configuration, connection strings, all 76 operations, MCP client setup |
-| [INSTALL.md](INSTALL.md) | Homebrew, deb, rpm, tarball, verifying, uninstalling |
+| [INSTALL.md](INSTALL.md) | Homebrew, deb, rpm, tarball, Windows zip, verifying, uninstalling |
 | [BUILD.md](BUILD.md) | building from source, tests, sanitizers, CI, release process |
 | [CHANGES.md](CHANGES.md) | changelog |
 | [sqlambda.github.io/pg_licht](https://sqlambda.github.io/pg_licht/) | overview, the [reference](https://sqlambda.github.io/pg_licht/reference/) with a page per tool and prompt, the manual as HTML, and [`llms.txt`](https://sqlambda.github.io/pg_licht/llms.txt) |

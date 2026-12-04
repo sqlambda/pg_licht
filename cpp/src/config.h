@@ -324,7 +324,8 @@ public:
     // Win32, the directory is protected, so we don't have to check the file"
     // (fe-connect.c). Windows' stat could not answer in any case: it copies
     // the owner's bits to group and other, so the test would refuse every
-    // file. The default file is in %APPDATA%, which only its user can read.
+    // file. The default file is in %APPDATA%, which the machine's other users
+    // cannot read and its administrators can.
 #ifndef _WIN32
     if (st.st_mode & 0077)
       throw std::runtime_error(

@@ -1,7 +1,7 @@
 .\" Copyright (c) 2026 Daniel Cristian.
 .\" Licensed under the Apache License, Version 2.0; see LICENSE.
 .\"
-.Dd November 21, 2026
+.Dd December 3, 2026
 .Dt PG_LICHT_MCP 1
 .Os pg-licht
 .Sh NAME
@@ -696,7 +696,16 @@ The permissions of the two files are not tested there, as libpq does not test
 its password file on Windows.
 Keep them in
 .Pa %APPDATA% ,
-which only your own account can read.
+which the other users of the machine cannot read; its administrators can.
+It is the roaming part of the profile, so where a domain keeps roaming profiles
+the files are copied to its profile server with the rest.
+.Pp
+The path is read in the system's ANSI code page.
+A profile directory whose name has a character outside it is not found: keep
+the files in a directory the code page can spell and name it with
+.Fl -config
+or
+.Ev PG_LICHT_CONFIG .
 .Pp
 There is no
 .Dv SIGHUP

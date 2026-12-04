@@ -2800,6 +2800,12 @@ TEST(BudgetsTest, ResolutionOrderIsEnvironmentThenBesideTheConfigThenHome) {
   using pglicht::Budgets;
   EXPECT_EQ(Budgets::resolve_path("/explicit.ini", config, home), "/explicit.ini");
   EXPECT_EQ(Budgets::resolve_path("", config, home), beside.path);
+#ifdef _WIN32
+  // Windows takes either separator: a file named with a backslash has its
+  // budgets beside it too. Read to the last slash alone, this would look in
+  // the directory above and fall through to the one under home.
+  EXPECT_EQ(Budgets::resolve_path("", beside.dir + "\\connections.ini", home), beside.path);
+#endif
   EXPECT_EQ(Budgets::resolve_path("", "/nowhere/connections.ini", home), in_home);
   EXPECT_EQ(Budgets::resolve_path("", "", "/nonexistent-home"), "");
   std::filesystem::remove_all(home);
